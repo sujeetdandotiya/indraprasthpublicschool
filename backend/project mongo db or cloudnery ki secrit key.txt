@@ -1,0 +1,9 @@
+PORT=5000
+MONGODB_USERNAME="sujeetdandotiya442_db_user"
+MONGODB_PASSWORD="WqlrPn5muIUaQXht"
+MONGO_URI="mongodb+srv://sujeetdandotiya442_db_user:WqlrPn5muIUaQXht@cluster0.9i3yian.mongodb.net"
+JWT_SECRET=indraprasth_public_school_jwt_secret_2026
+FRONTEND_URL=http://localhost:5173
+CLOUDINARY_CLOUD_NAME=jbmutmk0
+CLOUDINARY_API_KEY=729591772673762
+CLOUDINARY_API_SECRET=n0UDmHXQUIdC0Ab1YaYOvx4s_d0
