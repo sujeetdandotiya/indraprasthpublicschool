@@ -1,14 +1,21 @@
+const isLocalhost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
+
 export const SCHOOL_CONFIG = {
   NAME: "Indraprasth Public School",
   TAGLINE:
     "Empowering Young Minds with Excellence, Discipline & Modern Learning",
-  AFFILIATION: "Affiliated to MP BOARD , New Delhi | Nursery to Class 8TH",
+  AFFILIATION: "Affiliated to MP BOARD , Madhya Pradesh  | Nursery to Class 8TH",
   DISE_CODE: "23030722013",
   ADDRESS: "Gohad Chauraha, Bhind, Madhya Pradesh - 477116",
-  PHONE: "+91 98260 45120",
+  PHONE: "+91 9926754849",
   EMAIL: "info@indraprasthpublicschool.in",
-  PRINCIPAL_NAME: "Dr. Arvind Kumar Sharma",
+  PRINCIPAL_NAME: "Bhagwant Singh Tomar",
   API_BASE_URL:
     import.meta.env.VITE_API_BASE_URL ||
-    "https://indraprasthpublicschool.onrender.com",
+    (isLocalhost
+      ? "http://localhost:5000"
+      : "https://indraprasthpublicschool.onrender.com"),
 };

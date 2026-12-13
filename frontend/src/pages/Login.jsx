@@ -93,7 +93,7 @@ export default function Login({ onLogin, settings }) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={role === "admin" ? "admin@school.com" : "rahul@school.com"}
+              placeholder={role === "admin" ? "Enter your email" : "rahul@school.com"}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
               required
             />

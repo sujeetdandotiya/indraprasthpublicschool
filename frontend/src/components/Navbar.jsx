@@ -208,7 +208,7 @@ export default function Navbar({ user, onLogout, settings, remainingSec }) {
                 to="/login"
                 className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-navy-950 font-extrabold text-sm shadow-md shadow-amber-500/30 hover:from-amber-300 hover:to-yellow-400 hover:-translate-y-0.5 transition-all"
               >
-                <span>🔐</span> Login
+                <span></span> Login
               </Link>
             ) : (
               <div className="ml-2 flex items-center gap-2">

@@ -6,6 +6,7 @@ const {
   setAuthCookie,
   clearAuthCookie,
   JWT_SECRET,
+  JWT_EXPIRES_IN,
   SESSION_TIMEOUT_MS,
 } = require("../middleware/auth");
 const upload = require("../middleware/upload");
@@ -18,7 +19,9 @@ router.post("/login", async (req, res) => {
   try {
     const { email, password, role } = req.body;
     if (!email || !password) {
-      return res.status(400).json({ message: "Email aur password zaroori hain" });
+      return res
+        .status(400)
+        .json({ message: "Email aur password zaroori hain" });
     }
 
     const user = await User.findOne({ email: email.toLowerCase().trim() });
@@ -27,7 +30,9 @@ router.post("/login", async (req, res) => {
     }
 
     if (role && user.role !== role) {
-      return res.status(403).json({ message: `Yeh account ${role} portal ke liye nahi hai` });
+      return res
+        .status(403)
+        .json({ message: `Yeh account ${role} portal ke liye nahi hai` });
     }
 
     const isMatch = await user.matchPassword(password);
@@ -38,12 +43,13 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       { id: user._id, role: user.role, name: user.name },
       JWT_SECRET(),
-      { expiresIn: "5m" }
+      { expiresIn: JWT_EXPIRES_IN },
     );
 
     setAuthCookie(res, token);
 
     res.json({
+      token,
       expiresInMs: SESSION_TIMEOUT_MS,
       user: {
         id: user._id,
@@ -111,7 +117,10 @@ router.put("/profile", protect, upload.single("photo"), async (req, res) => {
     }
 
     if (req.file) {
-      const uploaded = await uploadToCloudinary(req.file.buffer, "indraprasth_school/profiles");
+      const uploaded = await uploadToCloudinary(
+        req.file.buffer,
+        "indraprasth_school/profiles",
+      );
       user.photo = uploaded.url;
     }
 
